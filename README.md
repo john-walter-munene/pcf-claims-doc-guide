@@ -5,7 +5,7 @@ Static Next.js guide that helps claimants prepare supporting documents before us
 ## Deployments
 
 - Live site: https://john-walter-munene.github.io/pcf-claims-doc-guide/
-- Deployment branch: `deploy` (pushes to `deploy` or `main` trigger the GitHub Actions build)
+- Published from the `gh-pages` branch (GitHub Pages "Deploy from a branch"), no Actions involved
 
 ## Local setup
 
@@ -19,11 +19,15 @@ To preview exactly what GitHub Pages serves (basePath included):
 
     $env:REPO_NAME='pcf-claims-doc-guide'; $env:NODE_ENV='production'; npm run build
 
-## Branches
+## Deploy
 
-- `main`: development
-- `deploy`: fast-forwarded from `main`; every push publishes the site
+Build the static site and publish it to `gh-pages`:
 
-Create or refresh the deploy branch from `main`:
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-pages.ps1
 
-    powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-deploy-branch.ps1
+GitHub Pages settings for this repo:
+
+- Source: **Deploy from a branch**
+- Branch: **`gh-pages`**, folder **`/ (root)`**
+
+The script adds `out/.nojekyll` so Jekyll does not strip the `_next` folder.

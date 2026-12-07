@@ -9,10 +9,26 @@ export const metadata = {
 export default function HomePage() {
   return (
     <main>
+      <p className="kicker">Compensation portal · preparation guide</p>
       <h1>Before you lodge a claim with PCF</h1>
       <p>
         The Policyholders Compensation Fund (PCF) compensates eligible policyholders and claimants in line with its statutory mandate. Claims must be lodged through the Claims Management System (CMS). You do not need to present documents in person.
       </p>
+
+      <ul className="benefits">
+        <li>
+          <strong>Prepare first</strong>
+          <span>Gather the documents that apply to your claim before you log in.</span>
+        </li>
+        <li>
+          <strong>One secure account</strong>
+          <span>Sign in with your ID number — no duplicate accounts needed.</span>
+        </li>
+        <li>
+          <strong>Support when needed</strong>
+          <span>Reach the PCF team if a document is unclear or missing.</span>
+        </li>
+      </ul>
 
       <div className="card">
         <h2>Key points</h2>
@@ -31,12 +47,14 @@ export default function HomePage() {
         </p>
       </div>
 
-      <h2>Next steps</h2>
-      <p>Check which documents apply to your claim, then log in to the portal.</p>
-      <p>
-        <Link className="btn" href="/documents/">View the documents checklist</Link>
-        <a className="btn" href="https://cms.pcf.go.ke/">Go to the Claims Portal</a>
-      </p>
+      <section>
+        <h2>Next steps</h2>
+        <p>Check which documents apply to your claim, then log in to the portal.</p>
+        <div className="actions">
+          <Link className="btn" href="/documents/">View the documents checklist</Link>
+          <a className="btn secondary" href="https://cms.pcf.go.ke/">Go to the Claims Portal</a>
+        </div>
+      </section>
     </main>
   );
 }
